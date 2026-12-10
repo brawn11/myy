@@ -1,0 +1,22 @@
+{
+  "codes": [
+    {
+      "code": "BRHO-1001",
+      "expiry": "2027-12-31",
+      "active": true,
+      "note": "رمز تجريبي 1"
+    },
+    {
+      "code": "BRHO-2026",
+      "expiry": "2027-06-30",
+      "active": true,
+      "note": "رمز تجريبي 2"
+    },
+    {
+      "code": "VIP-777",
+      "expiry": "2027-12-31",
+      "active": true,
+      "note": "رمز VIP"
+    }
+  ]
+}

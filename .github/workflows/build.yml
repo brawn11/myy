@@ -1,0 +1,39 @@
+name: Build BrhoTweak
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'codes.json'
+      - 'index.html'
+      - 'README.md'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ldid and Theos
+        run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install ldid
+          export THEOS="$HOME/theos"
+          git clone --recursive --depth=1 https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/sdks"
+          ln -s "$(xcrun --sdk iphoneos --show-sdk-path)" "$THEOS/sdks/"
+
+      - name: Build Tweak (.dylib)
+        run: |
+          export THEOS="$HOME/theos"
+          if [ -f "BrhoTweak_Source/Makefile" ]; then cd BrhoTweak_Source; fi
+          make clean all
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp .theos/obj/debug/BrhoTweak.dylib "$GITHUB_WORKSPACE/output/BrhoTweak.dylib"
+
+      - name: Upload BrhoTweak.dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: BrhoTweak-dylib
+          path: output/BrhoTweak.dylib

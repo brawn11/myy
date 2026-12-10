@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>لوحة تحكم الرموز | BRHO VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #080a10;
+      --bg-card: rgba(18, 22, 34, 0.88);
+      --bg-input: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --gold: #f5c242;
+      --gold-soft: rgba(245, 194, 66, 0.16);
+      --violet: #7047e6;
+      --violet-hover: #815bf0;
+      --cyan: #229ef5;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #191333 0%, #080a10 55%, #05070c 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 18px 14px 60px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 194, 66, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 194, 66, 0.6);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, opacity 0.14s ease, background 0.14s ease;
+      color: #fff;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), #5832c9);
+    }
+
+    .btn-primary:hover {
+      background: var(--violet-hover);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5c242, #d99b1e);
+      color: #11131a;
+    }
+
+    .btn-cyan {
+      background: var(--cyan);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* Connection Banner */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      color: var(--text-main);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .input-with-btn {
+      display: flex;
+      gap: 8px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .preset-chip {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: #fff;
+    }
+
+    /* Code Cards List */
+    .codes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .code-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .code-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .code-header-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(245, 194, 66, 0.10);
+      padding: 3px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.6px;
+      direction: ltr;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-active {
+      background: var(--green-soft);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-suspended {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .badge-expired {
+      background: var(--amber-soft);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .code-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .code-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Raw JSON Box */
+    textarea.json-editor {
+      min-height: 260px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #161b29;
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      z-index: 9999;
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Edit Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #111522;
+      border: 1px solid rgba(112, 71, 230, 0.7);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-badge">✦ BRHO VIP ✦</span>
+        <div>
+          <h1>لوحة إدارة رموز الاشتراك</h1>
+          <p>التحكم المباشر بملف <code>codes.json</code> على GitHub • الدعم <strong>@xx1422</strong></p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" onclick="toggleSettings()">⚙️ إعدادات الربط</button>
+        <button class="btn btn-cyan btn-sm" onclick="fetchFromGitHub()">🔄 تحديث القائمة</button>
+        <button class="btn btn-gold btn-sm" id="syncBtn" onclick="saveToGitHub()">☁️ حفظ ومزامنة إلى GitHub</button>
+      </div>
+    </div>
+
+    <!-- GitHub Connection Settings -->
+    <div class="panel" id="settingsPanel">
+      <div class="panel-header">
+        <div class="panel-title">🔑 ربط مستودع GitHub للتعديل المباشر</div>
+        <span id="connectionStatus" class="badge badge-expired">بانتظار الربط</span>
+      </div>
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div class="field-group">
+          <label>اسم حساب GitHub (Owner)</label>
+          <input type="text" id="ghOwner" value="brawn11" />
+        </div>
+        <div class="field-group">
+          <label>اسم المستودع (Repository)</label>
+          <input type="text" id="ghRepo" value="myy" />
+        </div>
+        <div class="field-group">
+          <label>الفرع (Branch) ومسار الملف</label>
+          <div class="input-with-btn">
+            <input type="text" id="ghBranch" value="main" style="max-width: 100px;" />
+            <input type="text" id="ghPath" value="codes.json" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label>رمز الوصول (GitHub Token - صلاحية repo)</label>
+          <div class="input-with-btn">
+            <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+            <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTokenVisibility()">👁️</button>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;">
+        <span style="font-size: 12.5px; color: var(--text-muted);">
+          يُحفظ التوكن محلياً في متصفحك فقط لإرسال التعديلات مباشرة إلى <code>codes.json</code>.
+        </span>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-danger btn-sm" onclick="clearSavedToken()">حذف التوكن</button>
+          <button class="btn btn-primary btn-sm" onclick="saveSettingsAndFetch()">حفظ الاتصال وجلب الرموز</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Statistics -->
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-num" id="statTotal" style="color: var(--text-main);">0</div>
+        <div class="stat-label">إجمالي الرموز</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statActive" style="color: var(--green);">0</div>
+        <div class="stat-label">نشط وصالح</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statSuspended" style="color: var(--red);">0</div>
+        <div class="stat-label">موقوف</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statExpired" style="color: var(--amber);">0</div>
+        <div class="stat-label">منتهي الصلاحية</div>
+      </div>
+    </div>
+
+    <!-- Add New Code Panel -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">➕ إضافة رمز اشتراك جديد</div>
+      </div>
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div class="field-group">
+          <label>الرمز (Access Code)</label>
+          <div class="input-with-btn">
+            <input type="text" id="newCodeInput" placeholder="مثال: BRHO-8492" dir="ltr" />
+            <button class="btn btn-ghost btn-sm" type="button" onclick="generateRandomCode()">🎲 توليد</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>تاريخ الانتهاء (اتركه فارغاً للاشتراك الدائم)</label>
+          <input type="date" id="newExpiryInput" />
+          <div class="presets">
+            <button type="button" class="preset-chip" onclick="setPresetDays('newExpiryInput', 7)">+7 أيام</button>
+            <button type="button" class="preset-chip" onclick="setPresetDays('newExpiryInput', 30)">+شهر (30)</button>
+            <button type="button" class="preset-chip" onclick="setPresetDays('newExpiryInput', 90)">+3 أشهر</button>
+            <button type="button" class="preset-chip" onclick="setPresetDays('newExpiryInput', 365)">+سنة</button>
+            <button type="button" class="preset-chip" onclick="document.getElementById('newExpiryInput').value=''">دائم ♾️</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>ملاحظة / اسم العميل</label>
+          <input type="text" id="newNoteInput" placeholder="مثال: اشتراك شهر - عميل تليجرام" />
+        </div>
+        <div class="field-group">
+          <label>حالة التفعيل</label>
+          <select id="newActiveInput">
+            <option value="true" selected>✅ مفعّل وجاهز للدخول</option>
+            <option value="false">⛔ موقوف مؤقتاً</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="addNewCode()">➕ إضافة الرمز إلى القائمة</button>
+    </div>
+
+    <!-- Main View Switcher: Visual List vs Raw JSON -->
+    <div class="panel">
+      <div class="panel-header" style="flex-wrap: wrap;">
+        <div class="tabs" style="margin-bottom: 0;">
+          <button class="tab-btn active" id="viewListBtn" onclick="switchMainView('list')">📋 إدارة الرموز (مرئي)</button>
+          <button class="tab-btn" id="viewJsonBtn" onclick="switchMainView('json')">🧾 محرر ملف JSON الكامل</button>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="downloadJsonFile()">⬇️ تحميل codes.json</button>
+          <label class="btn btn-ghost btn-sm" style="cursor: pointer;">
+            ⬆️ استيراد JSON
+            <input type="file" accept=".json,application/json" style="display: none;" onchange="importJsonFile(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Visual List Section -->
+      <div id="listSection">
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <input type="text" id="searchInput" placeholder="🔍 ابحث بالرمز أو اسم العميل..." oninput="renderCodes()" />
+          <div class="tabs" style="margin-bottom: 0;">
+            <button class="tab-btn active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
+            <button class="tab-btn" data-filter="active" onclick="setFilter('active', this)">النشطة</button>
+            <button class="tab-btn" data-filter="suspended" onclick="setFilter('suspended', this)">الموقوفة</button>
+            <button class="tab-btn" data-filter="expired" onclick="setFilter('expired', this)">المنتهية</button>
+          </div>
+        </div>
+        <div class="codes-list" id="codesListContainer"></div>
+      </div>
+
+      <!-- Raw JSON Section -->
+      <div id="jsonSection" class="hidden">
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+          يمكنك تعديل نص ملف <code>codes.json</code> مباشرة هنا ثم الضغط على تطبيق التعديلات أو المزامنة مع GitHub.
+        </p>
+        <textarea id="rawJsonTextarea" class="json-editor"></textarea>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+          <button class="btn btn-primary btn-sm" onclick="applyRawJson()">✅ تطبيق تعديلات JSON</button>
+          <button class="btn btn-ghost btn-sm" onclick="copyRawJson()">📋 نسخ محتوى JSON</button>
+          <button class="btn btn-gold btn-sm" onclick="applyAndSaveToGitHub()">☁️ تطبيق وحفظ في GitHub</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Code Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-card">
+      <div class="panel-header" style="margin-bottom: 0;">
+        <div class="panel-title">✏️ تعديل بيانات الرمز</div>
+        <button class="btn btn-ghost btn-sm" onclick="closeEditModal()">✕</button>
+      </div>
+      <input type="hidden" id="editIndex" />
+      <div class="field-group">
+        <label>الرمز (Code)</label>
+        <input type="text" id="editCodeInput" dir="ltr" />
+      </div>
+      <div class="field-group">
+        <label>تاريخ الانتهاء</label>
+        <input type="date" id="editExpiryInput" />
+        <div class="presets">
+          <button type="button" class="preset-chip" onclick="setPresetDays('editExpiryInput', 30)">+30 يوم</button>
+          <button type="button" class="preset-chip" onclick="setPresetDays('editExpiryInput', 90)">+90 يوم</button>
+          <button type="button" class="preset-chip" onclick="setPresetDays('editExpiryInput', 365)">+سنة</button>
+          <button type="button" class="preset-chip" onclick="document.getElementById('editExpiryInput').value=''">دائم ♾️</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>ملاحظة / اسم المشترك</label>
+        <input type="text" id="editNoteInput" />
+      </div>
+      <div class="field-group">
+        <label>الحالة</label>
+        <select id="editActiveInput">
+          <option value="true">✅ مفعّل</option>
+          <option value="false">⛔ موقوف</option>
+        </select>
+      </div>
+      <div style="display: flex; gap: 8px; margin-top: 4px;">
+        <button class="btn btn-primary" style="flex: 1;" onclick="saveEditedCode()">حفظ التعديل</button>
+        <button class="btn btn-ghost" onclick="closeEditModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let codesData = [
+      { code: "BRHO-1001", expiry: "2027-12-31", active: true, note: "رمز تجريبي 1" },
+      { code: "BRHO-2026", expiry: "2027-06-30", active: true, note: "رمز تجريبي 2" },
+      { code: "VIP-777", expiry: "2027-12-31", active: true, note: "رمز VIP" }
+    ];
+    let currentFileSha = null;
+    let currentFilter = "all";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = b64.replace(/\s/g, "");
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    function loadSettings() {
+      const owner = localStorage.getItem("brho_gh_owner") || "brawn11";
+      const repo = localStorage.getItem("brho_gh_repo") || "myy";
+      const branch = localStorage.getItem("brho_gh_branch") || "main";
+      const path = localStorage.getItem("brho_gh_path") || "codes.json";
+      const token = localStorage.getItem("brho_gh_token") || "";
+
+      document.getElementById("ghOwner").value = owner;
+      document.getElementById("ghRepo").value = repo;
+      document.getElementById("ghBranch").value = branch;
+      document.getElementById("ghPath").value = path;
+      document.getElementById("ghToken").value = token;
+
+      if (token) {
+        document.getElementById("settingsPanel").classList.add("hidden");
+      }
+    }
+
+    function toggleSettings() {
+      document.getElementById("settingsPanel").classList.toggle("hidden");
+    }
+
+    function toggleTokenVisibility() {
+      const inp = document.getElementById("ghToken");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function clearSavedToken() {
+      localStorage.removeItem("brho_gh_token");
+      document.getElementById("ghToken").value = "";
+      document.getElementById("connectionStatus").className = "badge badge-expired";
+      document.getElementById("connectionStatus").textContent = "تم حذف التوكن";
+      showToast("🗑️ تم حذف التوكن من المتصفح");
+    }
+
+    function saveSettingsAndFetch() {
+      localStorage.setItem("brho_gh_owner", document.getElementById("ghOwner").value.trim());
+      localStorage.setItem("brho_gh_repo", document.getElementById("ghRepo").value.trim());
+      localStorage.setItem("brho_gh_branch", document.getElementById("ghBranch").value.trim());
+      localStorage.setItem("brho_gh_path", document.getElementById("ghPath").value.trim());
+      localStorage.setItem("brho_gh_token", document.getElementById("ghToken").value.trim());
+      fetchFromGitHub();
+    }
+
+    function getRepoConfig() {
+      return {
+        owner: document.getElementById("ghOwner").value.trim() || "brawn11",
+        repo: document.getElementById("ghRepo").value.trim() || "myy",
+        branch: document.getElementById("ghBranch").value.trim() || "main",
+        path: document.getElementById("ghPath").value.trim() || "codes.json",
+        token: document.getElementById("ghToken").value.trim()
+      };
+    }
+
+    async function fetchFromGitHub() {
+      const cfg = getRepoConfig();
+      const statusEl = document.getElementById("connectionStatus");
+      statusEl.className = "badge badge-expired";
+      statusEl.textContent = "جاري الجلب...";
+
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${cfg.branch}&t=${Date.now()}`;
+      const headers = { "Accept": "application/vnd.github+json" };
+      if (cfg.token) {
+        headers["Authorization"] = `Bearer ${cfg.token}`;
+      }
+
+      try {
+        const res = await fetch(apiUrl, { headers, cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const payload = await res.json();
+        currentFileSha = payload.sha;
+        const decodedText = base64ToUtf8(payload.content);
+        const parsed = JSON.parse(decodedText);
+        if (Array.isArray(parsed.codes)) {
+          codesData = parsed.codes;
+        }
+        statusEl.className = "badge badge-active";
+        statusEl.textContent = cfg.token ? "متصل وجاهز للحفظ ✅" : "قراءة فقط (أضف التوكن للحفظ)";
+        renderCodes();
+        showToast("✅ تم جلب أحدث قائمة رموز من GitHub");
+      } catch (err) {
+        statusEl.className = "badge badge-suspended";
+        statusEl.textContent = "تعذر الجلب من GitHub";
+        renderCodes();
+        showToast("⚠️ تعذر الاتصال بـ GitHub، تأكد من اسم المستودع أو التوكن");
+      }
+    }
+
+    async function saveToGitHub() {
+      const cfg = getRepoConfig();
+      if (!cfg.token) {
+        document.getElementById("settingsPanel").classList.remove("hidden");
+        showToast("🔑 أدخل رمز GitHub Token أولاً لتتمكن من الحفظ");
+        return;
+      }
+
+      const btn = document.getElementById("syncBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ جاري الحفظ...";
+
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${cfg.token}`,
+        "Content-Type": "application/json"
+      };
+
+      try {
+        // Fetch latest SHA if missing
+        if (!currentFileSha) {
+          const checkRes = await fetch(`${apiUrl}?ref=${cfg.branch}&t=${Date.now()}`, { headers });
+          if (checkRes.ok) {
+            const checkJson = await checkRes.json();
+            currentFileSha = checkJson.sha;
+          }
+        }
+
+        const formattedJson = JSON.stringify({ codes: codesData }, null, 2) + "\n";
+        const body = {
+          message: `Update codes.json via BRHO VIP Panel (${codesData.length} codes)`,
+          content: utf8ToBase64(formattedJson),
+          branch: cfg.branch
+        };
+        if (currentFileSha) {
+          body.sha = currentFileSha;
+        }
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        const result = await putRes.json();
+        if (result.content && result.content.sha) {
+          currentFileSha = result.content.sha;
+        }
+        document.getElementById("connectionStatus").className = "badge badge-active";
+        document.getElementById("connectionStatus").textContent = "تمت المزامنة بنجاح ✅";
+        showToast("☁️ تم حفظ التغييرات وتحديث ملف codes.json على GitHub بنجاح!");
+      } catch (err) {
+        showToast(`❌ فشل الحفظ: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "☁️ حفظ ومزامنة إلى GitHub";
+      }
+    }
+
+    function isExpired(expiryStr) {
+      if (!expiryStr) return false;
+      const parts = expiryStr.split("-");
+      if (parts.length !== 3) return false;
+      const exp = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 23, 59, 59);
+      return exp < new Date();
+    }
+
+    function getStatusInfo(item) {
+      if (item.active === false) {
+        return { key: "suspended", label: "⛔ موقوف", cls: "badge-suspended" };
+      }
+      if (isExpired(item.expiry)) {
+        return { key: "expired", label: "⌛ منتهي", cls: "badge-expired" };
+      }
+      return { key: "active", label: "✅ نشط", cls: "badge-active" };
+    }
+
+    function updateStats() {
+      let activeCount = 0;
+      let suspendedCount = 0;
+      let expiredCount = 0;
+
+      codesData.forEach(item => {
+        const st = getStatusInfo(item);
+        if (st.key === "active") activeCount++;
+        else if (st.key === "suspended") suspendedCount++;
+        else if (st.key === "expired") expiredCount++;
+      });
+
+      document.getElementById("statTotal").textContent = codesData.length;
+      document.getElementById("statActive").textContent = activeCount;
+      document.getElementById("statSuspended").textContent = suspendedCount;
+      document.getElementById("statExpired").textContent = expiredCount;
+      document.getElementById("rawJsonTextarea").value = JSON.stringify({ codes: codesData }, null, 2);
+    }
+
+    function setFilter(filter, btnEl) {
+      currentFilter = filter;
+      document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderCodes();
+    }
+
+    function renderCodes() {
+      updateStats();
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("codesListContainer");
+      container.innerHTML = "";
+
+      const filtered = codesData
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          const st = getStatusInfo(item);
+          if (currentFilter !== "all" && st.key !== currentFilter) return false;
+          if (!query) return true;
+          const c = (item.code || "").toLowerCase();
+          const n = (item.note || "").toLowerCase();
+          return c.includes(query) || n.includes(query);
+        });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding: 26px; color: var(--text-muted);">لا توجد رموز مطابقة للبحث أو التصفية الحالية.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ item, idx }) => {
+        const st = getStatusInfo(item);
+        const expiryText = item.expiry ? `ينتهي في: ${item.expiry}` : "اشتراك دائم ♾️";
+        const noteText = item.note ? `• ${escapeHtml(item.note)}` : "";
+
+        const card = document.createElement("div");
+        card.className = "code-item";
+        card.innerHTML = `
+          <div class="code-info">
+            <div class="code-header-row">
+              <span class="code-value">${escapeHtml(item.code)}</span>
+              <span class="badge ${st.cls}">${st.label}</span>
+            </div>
+            <div class="code-meta">
+              <span>📅 ${expiryText}</span>
+              <span>${noteText}</span>
+            </div>
+          </div>
+          <div class="code-actions">
+            <button class="btn btn-ghost btn-sm" onclick="copyCodeMsg(${idx})" title="نسخ رسالة التفعيل للعميل">📋 نسخ للعميل</button>
+            <button class="btn btn-ghost btn-sm" onclick="toggleCodeStatus(${idx})">${item.active === false ? "▶️ تفعيل" : "⏸️ إيقاف"}</button>
+            <button class="btn btn-cyan btn-sm" onclick="openEditModal(${idx})">✏️ تعديل</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteCode(${idx})">🗑️</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function generateRandomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let rand = "";
+      for (let i = 0; i < 6; i++) {
+        rand += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById("newCodeInput").value = `BRHO-${rand}`;
+    }
+
+    function setPresetDays(inputId, days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      document.getElementById(inputId).value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function addNewCode() {
+      const code = document.getElementById("newCodeInput").value.trim();
+      const expiry = document.getElementById("newExpiryInput").value.trim();
+      const note = document.getElementById("newNoteInput").value.trim();
+      const active = document.getElementById("newActiveInput").value === "true";
+
+      if (!code) {
+        showToast("❌ الرجاء كتابة الرمز أو توليد رمز عشوائي");
+        return;
+      }
+
+      const exists = codesData.some(c => (c.code || "").toLowerCase() === code.toLowerCase());
+      if (exists) {
+        showToast("⚠️ هذا الرمز موجود مسبقاً في القائمة!");
+        return;
+      }
+
+      const entry = { code, active };
+      if (expiry) entry.expiry = expiry;
+      if (note) entry.note = note;
+
+      codesData.unshift(entry);
+      document.getElementById("newCodeInput").value = "";
+      document.getElementById("newNoteInput").value = "";
+      renderCodes();
+      showToast("✅ تمت إضافة الرمز للقائمة — اضغط (حفظ ومزامنة إلى GitHub) لاعتماده");
+    }
+
+    function toggleCodeStatus(idx) {
+      codesData[idx].active = codesData[idx].active === false ? true : false;
+      renderCodes();
+      showToast(codesData[idx].active ? "✅ تم تفعيل الرمز" : "⛔ تم إيقاف الرمز (لا تنسَ الحفظ إلى GitHub)");
+    }
+
+    function deleteCode(idx) {
+      const target = codesData[idx];
+      if (!confirm(`هل أنت متأكد من حذف الرمز (${target.code}) نهائياً؟`)) return;
+      codesData.splice(idx, 1);
+      renderCodes();
+      showToast("🗑️ تم حذف الرمز — اضغط (حفظ ومزامنة إلى GitHub) لتأكيد الحذف");
+    }
+
+    function copyCodeMsg(idx) {
+      const item = codesData[idx];
+      const exp = item.expiry ? `📅 صالح حتى: ${item.expiry}` : "♾️ اشتراك مفتوح";
+      const msg = `✦ اشتراك BRHO VIP ✦\n🔑 رمز الدخول: ${item.code}\n${exp}\n💬 الدعم الفني: @xx1422`;
+      navigator.clipboard.writeText(msg).then(() => {
+        showToast("📋 تم نسخ رسالة التفعيل الجاهزة لإرسالها للعميل!");
+      }).catch(() => {
+        showToast(`الرمز: ${item.code}`);
+      });
+    }
+
+    function openEditModal(idx) {
+      const item = codesData[idx];
+      document.getElementById("editIndex").value = idx;
+      document.getElementById("editCodeInput").value = item.code || "";
+      document.getElementById("editExpiryInput").value = item.expiry || "";
+      document.getElementById("editNoteInput").value = item.note || "";
+      document.getElementById("editActiveInput").value = item.active === false ? "false" : "true";
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    function saveEditedCode() {
+      const idx = Number(document.getElementById("editIndex").value);
+      const code = document.getElementById("editCodeInput").value.trim();
+      const expiry = document.getElementById("editExpiryInput").value.trim();
+      const note = document.getElementById("editNoteInput").value.trim();
+      const active = document.getElementById("editActiveInput").value === "true";
+
+      if (!code) {
+        showToast("❌ لا يمكن ترك حقل الرمز فارغاً");
+        return;
+      }
+
+      const updated = { code, active };
+      if (expiry) updated.expiry = expiry;
+      if (note) updated.note = note;
+
+      codesData[idx] = updated;
+      closeEditModal();
+      renderCodes();
+      showToast("✏️ تم تعديل الرمز — اضغط (حفظ ومزامنة إلى GitHub) لاعتماد التعديل");
+    }
+
+    function switchMainView(mode) {
+      const isList = mode === "list";
+      document.getElementById("listSection").classList.toggle("hidden", !isList);
+      document.getElementById("jsonSection").classList.toggle("hidden", isList);
+      document.getElementById("viewListBtn").classList.toggle("active", isList);
+      document.getElementById("viewJsonBtn").classList.toggle("active", !isList);
+      if (!isList) {
+        document.getElementById("rawJsonTextarea").value = JSON.stringify({ codes: codesData }, null, 2);
+      }
+    }
+
+    function applyRawJson() {
+      try {
+        const parsed = JSON.parse(document.getElementById("rawJsonTextarea").value);
+        if (!parsed || !Array.isArray(parsed.codes)) {
+          throw new Error("يجب أن يحتوي الملف على مصفوفة codes");
+        }
+        codesData = parsed.codes;
+        renderCodes();
+        showToast("✅ تم تطبيق تعديلات JSON بنجاح");
+        return true;
+      } catch (err) {
+        showToast(`❌ خطأ في صيغة JSON: ${err.message}`);
+        return false;
+      }
+    }
+
+    function applyAndSaveToGitHub() {
+      if (applyRawJson()) {
+        saveToGitHub();
+      }
+    }
+
+    function copyRawJson() {
+      navigator.clipboard.writeText(document.getElementById("rawJsonTextarea").value).then(() => {
+        showToast("📋 تم نسخ كود JSON بالكامل");
+      });
+    }
+
+    function downloadJsonFile() {
+      const content = JSON.stringify({ codes: codesData }, null, 2) + "\n";
+      const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "codes.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("⬇️ تم تحميل ملف codes.json");
+    }
+
+    function importJsonFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.codes)) {
+            throw new Error("صيغة غير صالحة");
+          }
+          codesData = parsed.codes;
+          renderCodes();
+          showToast(`⬆️ تم استيراد ${codesData.length} رمز بنجاح`);
+        } catch (err) {
+          showToast("❌ ملف JSON غير صالح");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Initialize on load
+    loadSettings();
+    setPresetDays("newExpiryInput", 30);
+    renderCodes();
+    fetchFromGitHub();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Package: com.brho.tweak
+Name: BrhoTweak
+Version: 2.1.0
+Architecture: iphoneos-arm
+Description: BRHO VIP Welcome Banner, Non-Bypassable GitHub Code Lock & Web Admin Panel (@xx1422).
+Maintainer: brho <https://t.me/xx1422>
+Author: brho (@xx1422)
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
